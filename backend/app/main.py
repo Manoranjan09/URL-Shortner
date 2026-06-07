@@ -12,9 +12,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-    ],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -80,6 +78,6 @@ def analytics(short_code: str, db: Session = Depends(get_db)):
     return {
     "original_url": url_record.original_url,
     "short_code": url_record.short_code,
-    "short_url": f"http://127.0.0.1:8000/{url_record.short_code}",
+    "short_url": f"https://url-shortner-md8y.onrender.com/{url_record.short_code}",
     "clicks": url_record.clicks
 }
