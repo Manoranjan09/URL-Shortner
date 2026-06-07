@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 
 export default function Home() {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const [url, setUrl] = useState("");
   const [shortCode, setShortCode] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,7 +28,7 @@ export default function Home() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/shorten", {
+      const response = await fetch(`${API_URL}/shorten`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -41,7 +42,7 @@ export default function Home() {
 
       setShortCode(data.short_code);
       const analyticsResponse = await fetch(
-  `http://127.0.0.1:8000/analytics/${data.short_code}`
+  `${API_URL}/analytics/${data.short_code}`
 );
 
 const analytics = await analyticsResponse.json();
@@ -144,7 +145,7 @@ setTimeout(() => {
   <button
     onClick={() => {
       navigator.clipboard.writeText(
-        `http://127.0.0.1:8000/${shortCode}`
+        `${API_URL}/${shortCode}`
       );
 
       setCopied(true);
